@@ -1,6 +1,6 @@
 import { Column, Entity, OneToMany, PrimaryGeneratedColumn } from 'typeorm';
 
-import { RolePermission } from './role-permission.entity';
+import { RolePermission } from './role_permission.entity';
 
 @Entity('permissions') // This decorator marks the class as a database entity and specifies the table name as 'permissions'
 export class Permission {
@@ -14,6 +14,6 @@ export class Permission {
     @Column({ length: 255 })
     description: string;
 
-    @OneToMany(() => RolePermission, (rolePermission) => rolePermission.permission) // One-to-many relationship with RolePermission entity
+    @OneToMany(() => RolePermission, (rolePermission: RolePermission) => rolePermission.permission) // One-to-many relationship with RolePermission entity
     rolePermissions: RolePermission[];
 }
